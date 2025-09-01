@@ -1,4 +1,4 @@
-import { v2 } from "cloudinary";
+import { v2 as cloudinary } from "cloudinary";
 import fs from "fs";
 
   // Configuration
@@ -16,7 +16,8 @@ try{
   const response= await cloudinary.uploader.upload(localFilePath,{
         resource_type:"auto"
     })
-    console.log('file is upload on cloudinary', response.url);
+    // console.log('file is upload on cloudinary', response.url);
+    fs.unlinkSync(localFilePath)
     return response;
 
 
